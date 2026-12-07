@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démo — Widget Chatbot</title>
+    <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+    <div style="padding: 40px; font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+        <h1>Page produit (démo)</h1>
+        <p>Le widget chatbot est intégrable sur toutes les pages produit de la plateforme — il apparaît en bas à droite.</p>
+        <p>Clique sur le bouton bleu en bas à droite pour ouvrir le chatbot.</p>
+    </div>
+
+    <!-- Widget Chatbot -->
+    <div id="chatbot-widget-root">
+        <button id="cw-toggle-btn" aria-label="Ouvrir le chat">💬</button>
+        
+        <div id="cw-panel">
+            <div id="cw-header">
+                <span id="cw-header-title">Assistant IA</span>
+                <div id="cw-header-actions">
+                    <button id="cw-reset-btn" title="Nouvelle conversation">🔄</button>
+                    <button id="cw-minimize-btn" title="Fermer">✕</button>
+                </div>
+            </div>
+            
+            <div id="cw-messages"></div>
+            
+            <div id="cw-typing">
+                <span class="cw-dot"></span>
+                <span class="cw-dot"></span>
+                <span class="cw-dot"></span>
+                <span style="margin-left: 4px;">en train d'écrire...</span>
+            </div>
+            
+            <div id="cw-error"></div>
+            
+            <div id="cw-input-row">
+                <input type="text" id="cw-input" placeholder="Posez votre question..." autocomplete="off">
+                <button id="cw-send-btn">Envoyer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+</body>
+</html>

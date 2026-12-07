@@ -1,0 +1,24 @@
+## 🤖 Intégration du Module Chatbot IA (Microservice Python/Flask)
+
+Ce PR ajoute le module Chatbot IA au projet. Pour éviter tout conflit avec l'architecture NestJS principale, tout le code Python a été isolé dans le dossier `/chatbot-ia`.
+
+### ✅ Conformité au CDC
+- **Stateless** : L'historique de conversation est renvoyé dans le body de chaque requête (04_CDC §2.1). Aucune table BDD créée.
+- **Fixtures Prisma** : `data/products.py` et `data/categories.py` utilisent des UUIDs fixes cohérents avec `schema.prisma` (règle 6.2).
+- **Contrat API** : `openapi.yaml` est publié dans le dossier du module (règle absolue du CDC).
+- **Anti-hallucination** : Le prompt système force l'IA à n'utiliser que les tags, notes et produits existants dans le catalogue.
+
+### 🚀 Comment tester localement
+1. Se placer dans le dossier : `cd chatbot-ia`
+2. Copier l'environnement : `copy .env.example .env` (ou `cp`)
+3. Ajouter une clé API Groq dans `.env`
+4. Installer les dépendances : `pip install -r requirements.txt`
+5. Lancer le serveur : `python app.py`
+6. Ouvrir `frontend/index.html` dans un navigateur pour tester le widget.
+
+### 🔌 Endpoints disponibles
+- `POST /chat/message` (Streaming SSE)
+- `POST /ai/generate-description`
+- `POST /ai/summarize-reviews`
+
+N'hésitez pas à me faire vos retours !
